@@ -1,4 +1,14 @@
 # OAFD_MONOCULAR
+
+> [!NOTE]
+> **Original thesis version**
+>
+> I’m keeping the code and setup instructions on `master` unchanged to preserve the original work from my master’s thesis. The [refactored version](https://github.com/geturin/OAFD_Monocular/tree/refactor/single-system-gazebo) supports a single-system build, Gazebo simulation, automatic scale estimation using ToF, and Docker.
+>
+> **硕士论文原版**
+>
+> 为保留硕士论文时期的实验原貌，`master` 分支的代码和下方的搭建说明保持不变。[优化版 `refactor/single-system-gazebo`](https://github.com/geturin/OAFD_Monocular/tree/refactor/single-system-gazebo) 支持单机构建、Gazebo 仿真、基于 ToF 的自动尺度估计和 Docker 部署。
+
 this work is my Master thesis research ：[**3D mapping by a monocular camera with application to realtime obstacle avoidance control of quadrotor**](https://1drv.ms/p/s!Ajd6qirY1nEUiTj_6OC2qKYMyUgU?e=t9BPCA)
 
 use monocular depth estimation and monocular visual SLAM to construct an autonomous flight system for a monocular-only quadrotor.
