@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="oafd_room">
+    <static>true</static>
+    <link name="floor">
+      <pose>1 0 -0.05 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>10 7 0.1</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>10 7 0.1</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/floor</name>
+        </script></material>
+      </visual>
+    </link>
+    <link name="back">
+      <pose>-4 0 1.6 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.1 7 3.2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.1 7 3.2</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/panel</name>
+        </script></material>
+      </visual>
+    </link>
+    <link name="left">
+      <pose>1 3.5 1.6 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>10 0.1 3.2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>10 0.1 3.2</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/panel</name>
+        </script></material>
+      </visual>
+    </link>
+    <link name="right">
+      <pose>1 -3.5 1.6 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>10 0.1 3.2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>10 0.1 3.2</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/floor</name>
+        </script></material>
+      </visual>
+    </link>
+    <link name="far">
+      <pose>6 0 1.6 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.1 7 3.2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.1 7 3.2</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/panel</name>
+        </script></material>
+      </visual>
+    </link>
+    <link name="column">
+      <pose>1.65 0.06 1.18 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.32 0.42 2.36</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.32 0.42 2.36</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/column</name>
+        </script></material>
+      </visual>
+    </link>
+    <link name="shelf_left">
+      <pose>3.25 1.65 0.91 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.65 1.12 1.82</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.65 1.12 1.82</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/shelf</name>
+        </script></material>
+      </visual>
+    </link>
+    <link name="shelf_right">
+      <pose>4.25 -1.52 1.1 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.65 1.45 2.2</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.65 1.45 2.2</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/panel</name>
+        </script></material>
+      </visual>
+    </link>
+    <link name="crate">
+      <pose>4.7 0.35 0.47 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.72 1.0 0.94</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.72 1.0 0.94</size></box></geometry>
+        <material><script>
+          <uri>model://oafd_room/materials/scripts</uri>
+          <uri>model://oafd_room/materials/textures</uri>
+          <name>OAFD/shelf</name>
+        </script></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

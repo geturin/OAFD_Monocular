@@ -1,0 +1,19 @@
+services:
+  gazebo:
+    build:
+      context: .
+      args:
+        JOBS: ${JOBS:-2}
+        TORCH_BUILD: ${TORCH_BUILD:-cpu}
+    image: oafd:${TORCH_BUILD:-cpu}
+    init: true
+    shm_size: 1gb
+    stop_grace_period: 30s
+    command:
+      - roslaunch
+      - oafd
+      - experiment.launch
+      - backend:=gazebo
+      - device:=${DEVICE:-auto}
+      - sim_rate:=${SIM_RATE:-1.0}
+      - auto_goal:=${AUTO_GOAL:-true}

@@ -1,0 +1,57 @@
+# EGO-Planner bfda512. Only the world-cloud/odometry input pair is connected.
+fsm:
+  flight_type: 1
+  thresh_replan: 0.1
+  thresh_no_replan: 2.0
+  planning_horizon: 10.0
+  planning_horizen_time: 3.0
+  emergency_time_: 1.0
+  waypoint_num: 0
+grid_map:
+  frame_id: world
+  resolution: 0.10
+  map_size_x: 16.0
+  map_size_y: 16.0
+  map_size_z: 3.5
+  local_update_range_x: 5.5
+  local_update_range_y: 5.5
+  local_update_range_z: 4.5
+  obstacles_inflation: 0.08
+  local_map_margin: 20
+  ground_height: -0.01
+  virtual_ceil_height: 2.5
+  visualization_truncate_height: 2.7
+  show_occ_time: false
+  pose_type: 2
+  use_depth_filter: false
+  depth_filter_mindist: 0.2
+  depth_filter_maxdist: 5.5
+  depth_filter_margin: 1
+  k_depth_scaling_factor: 1000.0
+  skip_pixel: 2
+  p_hit: 0.65
+  p_miss: 0.35
+  p_min: 0.12
+  p_max: 0.90
+  p_occ: 0.80
+  min_ray_length: 0.10
+  max_ray_length: 5.5
+manager:
+  max_vel: 0.25
+  max_acc: 1.2
+  max_jerk: 4.0
+  control_points_distance: 0.4
+  feasibility_tolerance: 0.05
+  planning_horizon: 10.0
+optimization:
+  lambda_smooth: 1.0
+  lambda_collision: 0.5
+  lambda_feasibility: 0.1
+  lambda_fitness: 1.0
+  dist0: 0.5
+  max_vel: 0.25
+  max_acc: 1.2
+bspline:
+  limit_vel: 0.25
+  limit_acc: 1.2
+  limit_ratio: 1.1

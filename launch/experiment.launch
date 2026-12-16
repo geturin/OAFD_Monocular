@@ -1,0 +1,44 @@
+<launch>
+  <arg name="backend" default="gazebo" doc="gazebo, tello, external"/>
+  <arg name="gui" default="false"/>
+  <arg name="rviz" default="false"/>
+  <arg name="auto_takeoff" default="true" doc="Gazebo only"/>
+  <arg name="auto_goal" default="true" doc="Gazebo only"/>
+  <arg name="sim_rate" default="1.0" doc="Target simulated seconds per wall second during the Gazebo demo"/>
+  <arg name="allow_takeoff" default="false" doc="Enable explicit Tello takeoff service"/>
+  <arg name="device" default="auto" doc="auto, cuda or cpu"/>
+  <arg name="threads" default="2"/>
+  <arg name="world" default="$(find oafd)/worlds/indoor.world"/>
+  <arg name="settings" default="$(eval find('oafd') + '/config/' + ('tello' if arg('backend') == 'tello' else 'gazebo') + '.yaml')"/>
+  <arg name="camera_pitch" default="$(eval 0.198 if arg('backend') == 'tello' else 0.0)"/>
+  <arg name="camera_x" default="$(eval 0.105 if arg('backend') == 'gazebo' else 0.0)"/>
+  <arg name="range_offset" default="$(eval 0.04 if arg('backend') == 'gazebo' else 0.0)"/>
+
+  <group if="$(eval arg('backend') == 'gazebo')">
+    <include file="$(find oafd)/launch/gazebo.launch">
+      <arg name="gui" value="$(arg gui)"/>
+      <arg name="world" value="$(arg world)"/>
+    </include>
+    <node if="$(arg auto_takeoff)" pkg="oafd" type="sim_demo.py" name="sim_demo" output="screen">
+      <param name="auto_goal" value="$(arg auto_goal)"/>
+      <param name="sim_rate" value="$(arg sim_rate)"/>
+    </node>
+  </group>
+  <group if="$(eval arg('backend') == 'tello')">
+    <include file="$(find oafd)/launch/tello.launch">
+      <arg name="allow_takeoff" value="$(arg allow_takeoff)"/>
+      <arg name="control_source" value="cmd_vel"/>
+    </include>
+  </group>
+
+  <include file="$(find oafd)/launch/slam.launch">
+    <arg name="settings" value="$(arg settings)"/>
+    <arg name="camera_pitch" value="$(arg camera_pitch)"/>
+    <arg name="camera_x" value="$(arg camera_x)"/>
+    <arg name="range_offset" value="$(arg range_offset)"/>
+    <arg name="device" value="$(arg device)"/>
+    <arg name="threads" value="$(arg threads)"/>
+  </include>
+  <include file="$(find oafd)/launch/ego_tello.launch"/>
+  <include if="$(arg rviz)" file="$(find oafd)/launch/rviz.launch"/>
+</launch>

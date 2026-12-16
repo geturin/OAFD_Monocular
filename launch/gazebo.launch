@@ -1,0 +1,16 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="world" default="$(find oafd)/worlds/indoor.world"/>
+  <arg name="velocity_tau" default="$(eval 1.0 / 7.0)"/>
+  <param name="/oafd/velocity_tau" value="$(arg velocity_tau)" type="double"/>
+  <env name="GAZEBO_MODEL_DATABASE_URI" value=""/>
+  <env name="GAZEBO_MODEL_PATH" value="$(find oafd)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+  <env name="GAZEBO_PLUGIN_PATH" value="$(optenv GAZEBO_PLUGIN_PATH):$(optenv LD_LIBRARY_PATH)"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="server_required" value="true"/>
+    <arg name="verbose" value="true"/>
+  </include>
+</launch>

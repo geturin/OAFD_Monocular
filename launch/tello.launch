@@ -1,10 +1,9 @@
 <launch>
-    <!-- tello driver  -->
-     <node pkg="oafd" type="Tello_node.py" name="tello_driver"/>
-     <!-- calibration monocular depth -->
-     <node pkg="oafd" type="depthmap_calibration.py" name="depth_calibration"/>
-     <!-- path tracking -->
-     <!-- <node pkg="oafd" type="planner_ctrl.py" name="PDctrl"/> -->
-
-
+  <!-- Standalone hardware interface. Starting it never takes off. -->
+  <arg name="allow_takeoff" default="false"/>
+  <arg name="control_source" default="message"/>
+  <node pkg="oafd" type="Tello_node.py" name="tello_driver" output="screen" required="true">
+    <param name="allow_takeoff" value="$(arg allow_takeoff)"/>
+    <param name="control_source" value="$(arg control_source)"/>
+  </node>
 </launch>

@@ -1,0 +1,12 @@
+.git
+**/.vscode
+**/__pycache__
+**/*.pyc
+*.bag*
+build
+devel
+install
+.venv
+data
+docs
+README.MD

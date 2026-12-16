@@ -1,0 +1,29 @@
+%YAML:1.0
+Camera.type: "PinHole"
+Camera.fx: 554.2562584
+Camera.fy: 554.2562584
+Camera.cx: 319.5
+Camera.cy: 239.5
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+Camera.width: 640
+Camera.height: 480
+Camera.fps: 20.0
+Camera.RGB: 0
+ORBextractor.nFeatures: 1100
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 16
+ORBextractor.minThFAST: 6
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -3.5 # -1.8
+Viewer.ViewpointF: 500.0

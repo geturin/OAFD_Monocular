@@ -1,0 +1,64 @@
+material OAFD/floor
+{
+  technique
+  {
+    pass
+    {
+      ambient 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture floor.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material OAFD/panel
+{
+  technique
+  {
+    pass
+    {
+      ambient 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture panel.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material OAFD/column
+{
+  technique
+  {
+    pass
+    {
+      ambient 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture column.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material OAFD/shelf
+{
+  technique
+  {
+    pass
+    {
+      ambient 1 1 1
+      diffuse 1 1 1 1
+      texture_unit
+      {
+        texture shelf.png
+        filtering trilinear
+      }
+    }
+  }
+}

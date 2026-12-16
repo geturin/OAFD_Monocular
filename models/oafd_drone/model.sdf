@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="oafd_drone">
+    <link name="body">
+      <inertial>
+        <mass>0.085</mass>
+        <inertia>
+          <ixx>0.00028</ixx><iyy>0.00028</iyy><izz>0.00048</izz>
+        </inertia>
+      </inertial>
+      <collision name="hull">
+        <geometry><box><size>0.19 0.19 0.08</size></box></geometry>
+      </collision>
+      <visual name="shell">
+        <geometry><box><size>0.15 0.08 0.07</size></box></geometry>
+        <material><ambient>0.9 0.4 0.03 1</ambient><diffuse>0.9 0.4 0.03 1</diffuse></material>
+      </visual>
+      <visual name="rotor0">
+        <pose>0.06 0.06 0.025 0 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+      <visual name="rotor1">
+        <pose>0.06 -0.06 0.025 0 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+      <visual name="rotor2">
+        <pose>-0.06 0.06 0.025 0 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+      <visual name="rotor3">
+        <pose>-0.06 -0.06 0.025 0 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+      <sensor name="camera" type="camera">
+        <pose>0.105 0 0 0 0 0</pose>
+        <always_on>true</always_on><update_rate>20</update_rate>
+        <camera>
+          <horizontal_fov>1.0471975512</horizontal_fov>
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.03</near><far>20</far></clip>
+        </camera>
+        <plugin name="front_camera" filename="libgazebo_ros_camera.so">
+          <robotNamespace>/</robotNamespace><cameraName>camera</cameraName>
+          <imageTopicName>image_raw</imageTopicName><cameraInfoTopicName>camera_info</cameraInfoTopicName>
+          <frameName>camera_optical</frameName><updateRate>0</updateRate>
+          <Cx>319.5</Cx><Cy>239.5</Cy>
+        </plugin>
+      </sensor>
+      <sensor name="downward_tof" type="ray">
+        <pose>0 0 -0.04 0 1.570796327 0</pose>
+        <always_on>true</always_on><update_rate>25</update_rate>
+        <ray>
+          <scan><horizontal><samples>1</samples><resolution>1</resolution>
+            <min_angle>0</min_angle><max_angle>0</max_angle></horizontal></scan>
+          <range><min>0.01</min><max>5.0</max><resolution>0.005</resolution></range>
+        </ray>
+        <plugin name="tof" filename="libgazebo_ros_range.so">
+          <robotNamespace>/</robotNamespace><topicName>/oafd/range</topicName>
+          <frameName>tof</frameName><radiation>infrared</radiation>
+          <fov>0.02</fov><gaussianNoise>0.002</gaussianNoise><updateRate>25</updateRate>
+        </plugin>
+      </sensor>
+    </link>
+    <plugin name="velocity_servo" filename="liboafd_vehicle.so"/>
+  </model>
+</sdf>
